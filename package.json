@@ -1,0 +1,19 @@
+{
+  "name": "fuxingcampus",
+  "version": "5.0.0",
+  "description": "复旦大学附属复兴中学非官方 3D 校园漫游",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node walk-test.cjs",
+    "model": "node build.cjs check.html && node export.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "license": "MIT"
+}

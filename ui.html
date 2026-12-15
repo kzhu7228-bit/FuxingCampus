@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>复旦大学附属复兴中学 · 校园漫游 · 第五版</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#94caea;font:14px "Microsoft YaHei UI","PingFang SC",sans-serif;color:white;touch-action:none;overflow:hidden}button{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s}button:hover{filter:brightness(1.22);transform:translateY(-2px)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#world{position:fixed;inset:0;width:100%;height:100%;cursor:grab;outline:none}#world:active{cursor:grabbing}
+#hud{position:fixed;inset:25px 28px;pointer-events:none}#hud button{pointer-events:auto}.glass{background:linear-gradient(115deg,#14263ceb,#1a3046ca);backdrop-filter:blur(14px);border:1px solid #ffffff47;box-shadow:0 5px 22px #16223129}
+#school{display:inline-flex;align-items:center;border-radius:19px;padding:12px 21px 12px 13px;gap:13px}#crest{background:#ad3c35;border-radius:13px;padding:5px;width:47px;height:47px;stroke-width:1.45;box-shadow:inset 0 0 0 1px #fff3}
+h1{font-size:17px;letter-spacing:1px;margin:0 0 6px}#loc{font-size:12px;letter-spacing:1.1px;display:flex;align-items:center;gap:5px;color:#f9f2e2}#loc svg{width:14px;height:14px;color:#ffcd74}#loc b{font-weight:400}#loc i{height:10px;width:1px;background:#fff5;margin:0 6px}
+#mini{position:absolute;right:0;top:0;flex-direction:column;gap:0;filter:drop-shadow(0 5px 10px #21344738)}#radar{border:4px solid #fff;border-radius:50%;width:154px;height:154px;background:#e2e6cf}#mini span{display:flex;align-items:center;gap:7px;margin-top:-13px;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;font-weight:bold}#mini svg{width:15px;height:15px}
+#hint,#actions{position:absolute;bottom:0;display:flex;align-items:center}#hint{padding:11px 17px;border-radius:15px;gap:17px;font-size:13px}#hint span{display:flex;align-items:center;gap:6px}kbd{border:1px solid #fffa;background:#ffffff15;border-radius:5px;padding:3px 6px;display:inline-block;font:600 12px Arial;letter-spacing:.6px;box-shadow:0 1px #fff6}#actions{right:0;gap:9px}#actions button,#close,#jump{width:46px;height:46px;border-radius:15px;position:relative}#actions button:hover:after{content:attr(aria-label);position:absolute;bottom:54px;right:0;background:#142337e8;white-space:nowrap;color:white;border-radius:8px;padding:7px 11px;font-size:12px}
+#msg{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;white-space:nowrap;transition:.3s}
+#atlas{position:fixed;inset:0;background:#0b223b85;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}#sheet{background:#fcfcf6;color:#21364a;max-width:920px;width:100%;max-height:96vh;overflow:auto;border-radius:26px;padding:24px;box-shadow:0 20px 110px #13243950}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}h2{font-size:23px;margin:0 0 4px}small{color:#687a80}#close{background:#e5eceb;width:38px;height:38px;border-radius:50%}main{display:grid;grid-template-columns:1.48fr 1fr;gap:19px;margin:18px 0;align-items:center}#map{width:100%;border-radius:16px;cursor:pointer}#list{display:grid;grid-template-columns:1fr 1fr;gap:7px}#list button{justify-content:flex-start;background:#edf0e9;border-radius:10px;padding:10px 8px;font-size:13px}#list button:hover{filter:none;background:#dfe6df}#list b{background:#ab463b;color:white;border-radius:50%;width:23px;line-height:23px;font-size:11px}footer{font-size:12px;color:#607380}footer button{border-radius:12px;background:#183246;color:white;font-size:14px;padding:12px 20px;flex:none}
+#stick,#jump{display:none;pointer-events:auto}#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;background:#173149;letter-spacing:3px}[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:800px){#hud{inset:12px}#school{padding:9px;gap:8px;border-radius:14px}h1{font-size:13px;letter-spacing:0;margin-bottom:3px}#crest{width:34px;height:34px;border-radius:8px}#loc{font-size:10px}#hint{display:none}#radar{width:100px;height:100px;border-width:3px}#mini span{font-size:10px;padding:4px 9px}#actions button{width:37px;height:37px;border-radius:12px}#actions{gap:6px}#stick{display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#152b4255;border:2px solid #fffb;position:absolute;bottom:16px;left:12px}#stick i{width:43px;height:43px;background:#fffe;border-radius:50%}#jump{display:flex;position:absolute;right:8px;bottom:58px;border-radius:50%}#sheet{padding:14px}#list button{font-size:12px;padding:5px 4px}main{gap:10px}#msg{bottom:28%}}
+@media(max-width:660px){main{grid-template-columns:1fr;margin:10px 0}#list{grid-template-columns:repeat(3,1fr);gap:4px}#list button{gap:4px;font-size:11px}#list b{width:18px;line-height:18px}footer button{padding:9px 12px}#sheet{max-height:93vh}}
+#closet{position:fixed;inset:0;background:#10253e70;backdrop-filter:blur(7px);display:grid;place-items:center;z-index:3}
+#locker{background:#fcfcf7;color:#21364a;box-shadow:0 18px 88px #13243945;border-radius:26px;padding:22px;width:min(470px,95vw);max-height:95vh;overflow:auto}
+#locker header button{background:#e5eceb;width:36px;height:36px;border-radius:50%}
+#fitting{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 10px}
+#mirror{background:radial-gradient(ellipse 40% 4% at 50% 92%,#9dadaf88,transparent),linear-gradient(#e2edf1,#efece0);border-radius:17px;width:100%;height:auto;cursor:grab;touch-action:none}
+#styles{display:flex;flex-direction:column;justify-content:center;gap:10px}
+#styles button{padding:13px 8px;border:1.5px solid transparent;background:#f0f1eb;border-radius:12px;justify-content:flex-start;font-weight:bold;gap:10px}
+#styles button:hover{filter:none}#styles button[aria-pressed=true]{border-color:#435c72;background:#e2eaf0}
+#styles i{border-radius:50%;width:29px;height:29px;background:linear-gradient(145deg,var(--a) 50%,var(--b) 50%);border:2px solid white;box-shadow:0 0 0 1px #1232}
+#styles #bagToggle{margin-top:8px;font-weight:normal;font-size:13px;justify-content:center}
+#locker footer{margin-top:8px}#locker footer button{padding:10px 22px}
+@media(max-width:450px){#locker{padding:15px}#fitting{gap:9px}#styles{gap:6px}#styles button{font-size:12px;gap:7px;padding:10px 6px}#styles i{width:23px;height:23px}}
+#guideLine{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#surveyKey{position:absolute;left:0;top:87px;display:grid;gap:8px;font-size:12px;padding:13px 16px;border-radius:15px;letter-spacing:.5px}
+#surveyKey span{display:flex;align-items:center;gap:9px}#surveyKey i{width:23px;height:0;border-top:3px solid #ff654c}#surveyKey .dash{border-top:3px dashed #ffcd74}#surveyKey .gardenDot{border:2px solid #4deb97;border-radius:100%;height:12px;width:12px;margin:0 5.5px}
+#tourStrip{position:absolute;left:0;top:87px;padding:13px 15px 11px;display:flex;gap:14px;border-radius:16px;align-items:center}
+#tourStrip .text{width:199px;display:grid;gap:5px}#tourName{font-weight:600;font-size:14px}#tourHint{font-size:11px;color:#e6e9ed}
+#tourStrip button{border-radius:50%;width:29px;height:29px;background:#ffffff1f;color:white}
+#tourStrip button:hover{background:#ffffff36}#tourStrip svg{width:15px;height:15px}
+#tourStrip b{background:#ffffff47;width:100%;height:3px;border-radius:4px;overflow:hidden;margin-top:4px}
+#tourFill{display:block;width:0%;height:3px;background:#ffce79;border-radius:4px}
+#sheet{max-width:962px;padding:23px 25px;scrollbar-width:thin}#atlas,#sheet,#locker{touch-action:pan-y}
+#sheet main{margin:13px 0 18px;gap:18px;grid-template-columns:1.42fr 1fr}
+#sheet #list{gap:6px}#sheet #list button{padding:8px 7px;font-size:13px;gap:7px}
+#list button[data-trail] b{background:#25705b}#list button[data-trail]{background:#e1efe8}
+#sheet footer span{line-height:1.66}
+#tourTools{display:flex;gap:8px}#tourTools button{padding:11px 16px;font-size:13px;border-radius:11px}
+#tourTools kbd{font-size:11px;padding:1px 4px;opacity:.83;border-color:#fff8;box-shadow:none}
+#tourTools button:hover{filter:brightness(1.1)}#refView{background:#26624f}#route{background:#ad4335}
+#sheet #list b{flex-shrink:0}#sheet #map{aspect-ratio:1100/960}
+#sheet header small{font-size:12px}#sheet header small b{font-weight:500;color:#337663}
+#sheet button:focus-visible,#locker button:focus-visible{outline:2px solid #d39037;outline-offset:2px}
+@media(max-height:713px) and (min-width:801px){#sheet{max-width:886px;padding:15px 21px}#sheet #list button{padding:6px 7px}#sheet main{margin:10px 0;grid-template-columns:1.32fr 1fr}}
+@media(max-width:800px){#surveyKey,#tourStrip{top:65px;gap:7px;font-size:11px;padding:10px 11px}#tourStrip .text{width:142px;gap:4px}#tourName{font-size:12px}#tourHint{font-size:10px}#sheet{padding:16px}#sheet main{grid-template-columns:1.3fr 1fr;gap:10px}#sheet #list button{font-size:12px;padding:5px 4px}#tourTools button{font-size:12px;padding:10px}#tourTools kbd{display:none}#sheet footer span{font-size:11px}}
+@media(max-width:660px){#sheet main{grid-template-columns:1fr;margin:10px 0}#sheet #list{grid-template-columns:repeat(3,1fr);gap:4px}#sheet #list button{gap:4px;padding:6px 3px;font-size:11px;white-space:nowrap}#sheet #list b{width:18px;line-height:18px}#sheet footer{align-items:start;flex-direction:column-reverse;gap:9px}#tourTools{width:100%;gap:5px}#tourTools button{flex:1 1 auto;gap:3px;padding:11px 5px;font-size:12px}#sheet header small{font-size:11px}#sheet h2{font-size:20px}#surveyKey{top:67px;gap:5px}#tourStrip{top:98px}#surveyKey i{width:14px;border-top-width:2px}#surveyKey .gardenDot{width:10px;height:10px;margin:0 2px}}
+@media(max-width:370px){#sheet #list{grid-template-columns:1fr 1fr}#school{max-width:calc(100% - 88px)}#mini #radar{width:76px;height:76px}#mini span{font-size:9px;padding:4px 5px}#tourStrip{top:104px}#loc{letter-spacing:0}#tourTools button{font-size:11px}}
+@media(orientation:landscape) and (max-height:490px){#sheet{padding:12px}#sheet main{grid-template-columns:1.18fr 1fr;align-items:start}#sheet #list{grid-template-columns:1fr 1fr}#sheet #list button{font-size:11px;padding:4px}#sheet #list b{width:17px;line-height:17px}#actions button{width:33px;height:33px}#jump{bottom:50px}#stick{width:86px;height:86px}#surveyKey{gap:4px;top:63px}}
+@media(prefers-reduced-motion:reduce){button,#msg{transition:none}}
+
+#cutPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:57px;width:min(528px,93vw);border-radius:17px;text-align:center;padding:11px 15px 12px;pointer-events:auto}
+#cutPanel .cutHead{display:flex;align-items:center;justify-content:center;gap:10px}
+#cutName{font-size:16px;letter-spacing:1px}#cutNum{color:#eac286;font-weight:600;font-size:12px;min-width:35px}
+#cutPanel button{border-radius:9px;height:30px;width:30px;background:#ffffff1e;flex-shrink:0}#cutPanel button svg{width:17px;height:17px}
+#cutPanel #visitDoor{width:auto;background:#f0d2a1;color:#243745;padding:0 14px;font-weight:600;font-size:13px}
+#cutNotes{font-size:12px;color:#eff5f4;margin:7px 0 0;line-height:1.5}
+#hud #pinDoor{position:fixed;top:0;left:0;pointer-events:auto;transition:none;z-index:1;width:0;height:0}
+#pinDoor span{flex:none;position:relative;border:1px solid #fff9;top:-24px;white-space:nowrap;background:#a63c30;color:#fff6dc;box-shadow:0 4px 16px #27211c29;border-radius:12px;padding:4px 12px;font-size:12px;font-weight:600}
+#pinDoor span:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border-top:9px solid #a63c30;border-left:6px solid transparent;border-right:6px solid transparent}
+#inspect{background:#36516b}
+@media(max-width:940px){#sheet footer span{font-size:11px}#sheet #tourTools button{padding:10px 9px}}
+@media(max-width:800px){#cutPanel{bottom:46px;padding:10px 11px}#cutPanel .cutHead{gap:6px}#cutName{font-size:13px}#cutNum{font-size:11px}#cutPanel #visitDoor{padding:0 9px;font-size:12px}#cutNotes{font-size:11px}}
+@media(max-width:660px){#tourTools{display:grid;grid-template-columns:1fr 1fr}#sheet #tourTools button{padding:9px 4px}#cutName{letter-spacing:0}#cutPanel .cutHead{gap:4px}#cutNum{display:none}}
+@media(orientation:landscape) and (max-height:480px){#cutPanel{bottom:0;left:0;transform:none;width:auto;max-width:54%;padding:7px 11px}#cutNotes{display:none}#cutPanel #visitDoor{padding:0 7px}}
+
+#cutPanel .cutKey{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:7px;font-size:11px;color:#e2e9e7}.cutKey em,.cutKey i{height:8px;width:19px;border-radius:2px;display:inline-block}.cutKey em{height:4px;background:#42bbc4;border:1px solid #fff}.cutKey i{background:repeating-linear-gradient(45deg,#92a7a8 0 4px,#d8e0d9 4px 6px);margin-left:10px}@media(max-height:475px){#cutPanel .cutKey{display:none}}
+#cutPanel{z-index:4}#surveyKey,#mini{z-index:2}#school{position:relative;z-index:2}
+
+
+</style>
+<canvas id="world" tabindex="0"></canvas>
+<div id="hud">
+<div id="cutPanel" class="glass" hidden>
+<div class="cutHead">
+<button id="cutPrev" aria-label="上一栋"><svg viewBox="0 0 24 24"><path d="M15 5L8 12 15 19"/></svg></button>
+<strong id="cutName"></strong><span id="cutNum"></span>
+<button id="cutNext" aria-label="下一栋"><svg viewBox="0 0 24 24"><path d="M9 5L16 12 9 19"/></svg></button>
+<button id="visitDoor">到入口</button><button id="cutBack" aria-label="返回漫游"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+</div><p id="cutNotes"></p><div class="cutKey"><em></em>模型内可走路线<i></i>未展开区域</div></div>
+<button id="pinDoor" aria-label="前往模型入口" hidden><span>模型入口</span></button>
+<canvas id="guideLine" hidden></canvas>
+<div id="surveyKey" class="glass" hidden><span><i></i>标注路段</span><span><i class="dash"></i>推算延伸段</span><span><i class="gardenDot"></i>小圈喷泉 · 大圈凉亭</span></div>
+<div id="tourStrip" class="glass" hidden><div class="text"><span id="tourName"></span><span id="tourHint">移动或拖动视角即可接手</span><b><i id="tourFill"></i></b></div><button id="tourPause" aria-label="暂停跟走"><svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12" stroke-width="3"/></svg></button><button id="tourStop" aria-label="停止跟走"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<div class="glass" id="school"><svg id="crest" viewBox="0 0 40 40"><path d="M3 32h34M5 28V14h8v14m14 0V14h8v14M13 14q7-13 14 0M16 28v-6a4 4 0 0 1 8 0v6M9 18v2m0 4v2m22-8v2m0 4v2M20 8V3l6 1-6 2"/><circle cx="20" cy="14" r="1"/></svg><div><h1>复旦大学附属复兴中学</h1><div id="loc"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><b id="place">正门广场</b><i></i><b id="mode">自由漫游</b></div></div></div>
+<button id="mini" aria-label="校园地图 M"><canvas id="radar" width="360" height="360"></canvas><span class="glass"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>校园地图 M</span></button>
+<div id="hint" class="glass"></div>
+<button id="level" class="glass" hidden style="position:absolute;top:32%;left:0;padding:9px 14px;border-radius:12px">切换楼层 J</button><div id="actions">
+<button class="glass" id="dress" aria-label="更换校服 C"><svg viewBox="0 0 24 24"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3a4 4 0 0 1-8 0Z"/><path d="M12 7v14M14 11h1"/></svg></button>
+<button class="glass" id="view" aria-label="第一人称 V"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button class="glass" id="aerial" aria-label="鸟瞰校园 B"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+<button class="glass" id="light" aria-label="切换时光 T"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button class="glass" id="full" aria-label="全屏 F"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div id="stick"><i></i></div><button id="jump" class="glass">跳</button><div id="msg" class="glass"></div></div>
+<div id="atlas" role="dialog" aria-label="校园地图" aria-modal="true" hidden><div id="sheet"><header><div><h2>校园地图</h2><small>点编号或地名即可前往　<b>上约南 · 下约北 · 左东右西</b></small></div><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><main><canvas id="map" width="1100" height="960"></canvas><div id="list"></div></main><footer><span>上海 · 虹口区车站南路 28 号<br>依据公开图文与标注估建，尺寸和室内分区待核。</span><div id="tourTools"><button id="bird">全校鸟瞰 <kbd>B</kbd></button><button id="inspect">首层剖视 <kbd>L</kbd></button><button id="refView">航拍对照 <kbd>K</kbd></button><button id="route">沿小道去食堂 <kbd>P</kbd></button></div></footer></div></div>
+<div id="closet" hidden><div id="locker"><header><div><h2>我的校服</h2><small>拖动角色，查看正面和背面</small></div><button id="exitDress" aria-label="关闭换装"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+<div id="fitting"><canvas id="mirror" width="450" height="640"></canvas><div id="styles">
+<button data-suit="0"><i style="--a:#ead5b7;--b:#292c47"></i>拼色运动服</button>
+<button data-suit="1"><i style="--a:#262d48;--b:#93959f"></i>棒球夹克</button>
+<button data-suit="2"><i style="--a:#263854;--b:#a4cd51"></i>冬季外套</button>
+<button id="bagToggle"></button></div></div><footer>参考校方活动照片绘制<button id="done">完成</button></footer></div></div>
+<div id="loading">正在搭建复兴校园…</div><script>/*APP*/</script></html>
